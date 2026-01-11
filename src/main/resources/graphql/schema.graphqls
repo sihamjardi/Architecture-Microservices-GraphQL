@@ -1,0 +1,64 @@
+enum AccountType {
+    CURRENT
+    SAVINGS
+}
+
+enum TransactionType {
+    DEPOSIT
+    WITHDRAWAL
+}
+
+type BankAccount {
+    id: ID
+    balance: Float
+    createdAt: String
+    type: AccountType
+    transactions: [BankTransaction]
+}
+
+type BankTransaction {
+    id: ID
+    amount: Float
+    transactionDate: String
+    type: TransactionType
+    account: BankAccount
+}
+
+type BalanceStats {
+    count: Int
+    sum: Float
+    average: Float
+}
+
+type TransactionStats {
+    count: Int
+    totalDeposits: Float
+    totalWithdrawals: Float
+}
+
+input BankAccountInput {
+    balance: Float
+    createdAt: String
+    type: AccountType
+}
+
+input BankTransactionInput {
+    accountId: ID
+    amount: Float
+    transactionDate: String
+    type: TransactionType
+}
+
+type Query {
+    allAccounts: [BankAccount]
+    accountById(id: ID): BankAccount
+    balanceStats: BalanceStats
+
+    accountTransactions(id: ID): [BankTransaction]
+    transactionStats: TransactionStats
+}
+
+type Mutation {
+    saveAccount(account: BankAccountInput): BankAccount
+    addTransaction(transaction: BankTransactionInput): BankTransaction
+}
